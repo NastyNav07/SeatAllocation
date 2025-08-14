@@ -1,0 +1,92 @@
+Create a pixel-perfect frontend replica of the three provided screenshots.
+•	The left sidebar must remain exactly the same as in the screenshots — same color codes, same gradient, same icons, same order, and same hover effects.
+•	The chatbot panel on the right must have the same Agent Q branding, layout, colors, and chat bubble styles, but conversation topics and example questions should be changed to my OCC Seating Allocation use case.
+•	Names in the chat (both the user and personnel names shown in chat) must be different from the screenshots, but all other UI elements remain unchanged.
+•	The main dashboard (middle section) must follow my OCC seating allocation BRD (metrics, thresholds, target audience, frequency) while keeping the exact style, table layout, fonts, paddings, dropdowns, hover popups, and colors from the provided screenshots.
+
+Functional & Design Requirements:
+1.	Overall Layout:
+o	Three sections:
+	Left Sidebar Navigation (unchanged from screenshots) with same exact look and feel.
+	Main Dashboard Table (center) adapted for Seating Allocation metrics from my BRD.
+	Right Chatbot Panel (Agent Q with new conversations relevant to seating allocation).
+2.	Left Sidebar (Fixed)
+o	Must exactly match provided screenshots (color hex, icon size, icon color, font, and alignment).
+o	Same section order: Approval → Alerts → Recos → Dashboard → Predictions → Setting.
+o	On hover, highlight with same color transition as in screenshots.
+3.	Main Dashboard (Custom to Seating Allocation Use Case)
+o	Keep table structure identical:
+	Columns: Metrics, Frequency, Threshold, Target Audience.
+	Frequency dropdown with same style (“Daily”, “Weekly”, “Monthly”).
+	Threshold values and “eye” icon exactly like screenshots.
+	Target Audience pop-up same as screenshots (rounded card with profile pictures, roles, and green checkmarks for added members, greyed out for not added).
+o	Replace metrics with Seating Allocation KPIs from BRD (example: Seats Allocated, Seats Unallocated, Utilization %, Seats Reserved, Floor Capacity, Seat Cost Variance).
+o	Replace personnel names and roles in target audience popup (must be realistic and different from screenshots).
+4.	Right Chatbot Panel (Agent Q)
+o	Keep same layout, colors, fonts, and “Set Preference” button styling.
+o	Keep “Agent Q” name and avatar.
+o	Change conversation topics to match Seating Allocation use case:
+	Example Topics: Seat Utilization, Floor Occupancy, Department Allocation, Seat Reservation Trends, Cost Impact, Alerts.
+	Example Questions:
+	“How many seats are unallocated right now?”
+	“What is the utilization % for Floor 3?”
+	“Show me the seat reservation trend for last 7 days.”
+	“Which departments have the highest unoccupied seats?”
+o	Change user names shown in chat history to fictional ones (not from screenshots).
+5.	Color & Style Matching:
+o	Use the exact same hex codes from the screenshots for backgrounds, fonts, borders, and icons.
+o	Maintain font sizes, paddings, margins, and card shapes.
+o	Match hover effects and click animations exactly.
+6.	Interactions:
+o	All dropdowns and icons should be clickable (even if no backend is wired).
+o	Target audience popup should match screenshot hover style.
+o	Chatbot input box must accept text and append new bubbles in same style.
+
+Tech Stack Recommendation:
+•	Frontend: React + TailwindCSS (or pure CSS with matching styles).
+•	UI Components: Shadcn/UI or custom components matching screenshots exactly.
+•	Icons: Lucide React or exact SVGs matching screenshots.
+•	Chatbot Behavior: Simple simulated responses for now (hardcoded seating allocation responses).
+•	State Management: Basic React state or Redux (optional).
+
+Special Notes:
+•	DO NOT alter the left sidebar design in any way — absolute fidelity required.
+•	Only replace the middle section content with seating allocation KPIs and adjust the chatbot conversation topics to suit seating allocation.
+•	Ensure responsive behavior matches screenshots when resizing.
+
+Main Dashboard – Seating Allocation Metrics
+Columns:
+•	Metrics
+•	Frequency (Daily / Weekly / Monthly)
+•	Threshold (numeric or % where applicable)
+•	Target Audience (Organization / Vertical / Account)
+
+Metrics	Frequency	Threshold	Target Audience
+Seats Allocated (%)	Daily	85%	3 Members (Org), 3 Members (Vertical), 4 Members (Account)
+Seats Unallocated (Count)	Daily	> 50 seats	3 Members (Org), NA (Vertical), NA (Account)
+Floor-wise Utilization	Daily	80%	4 Members (Org), NA (Vertical), NA (Account)
+Seats Reserved but Unused (> 7 days)	Daily	> 10 seats	3 Members (Org), 3 Members (Vertical), NA (Account)
+Department-wise Seat Allocation	Weekly	NA	4 Members (Org), NA (Vertical), NA (Account)
+Peak Hour Occupancy	Weekly	> 90%	NA (Org), 3 Members (Vertical), NA (Account)
+Seat Cost Variance	Weekly	±5%	4 Members (Org), NA (Vertical), NA (Account)
+Seats in Maintenance (> 2 weeks)	Weekly	> 5 seats	4 Members (Org), NA (Vertical), NA (Account)
+Available Hot Desks	Daily	> 15	NA (Org), 3 Members (Vertical), 3 Members (Account)
+Utilization Trend (7 days)	Weekly	NA	NA (Org), 3 Members (Vertical), 3 Members (Account)
+
+
+Chatbot (Agent Q) (Right Panel) – New Conversation Topics & Examples
+Topics:
+•	Seat Utilization
+•	Floor Occupancy
+•	Reservation Trends
+•	Department Allocation
+•	Cost Impact
+•	Maintenance Alerts
+Example Questions:
+1.	“How many seats are unallocated right now?”
+2.	“What’s the utilization % for Floor 3 today?”
+3.	“Show me the seat reservation trend for last week.”
+4.	“Which departments have the highest unoccupied seats?”
+5.	“How many hot desks are currently available?”
+6.	“Any seats in maintenance for more than 2 weeks?”
+

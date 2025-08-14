@@ -1,0 +1,61 @@
+1. Approvals Section (Interactive)
+UI Layout:
+•	Table columns: Requester | Request Type | Description | Status | Actions.
+•	Actions column contains two buttons:
+o	Approve → Green button with a check icon.
+o	Reject → Red button with a cross icon.
+Action Behavior:
+1.	Clicking Approve:
+o	Changes the row’s status cell to Approved (green text + check icon).
+o	After a short fade animation (0.3s), remove the row from the table.
+o	Decrease the Approvals badge count in the sidebar by 1.
+2.	Clicking Reject:
+o	Changes the row’s status cell to Rejected (red text + cross icon).
+o	After a short fade animation (0.3s), remove the row from the table.
+o	Decrease the Approvals badge count in the sidebar by 1.
+
+2. Alerts Section (Interactive)
+UI Layout:
+•	Table columns: Alert Type | Details | Date | Actions.
+•	Actions column contains:
+o	Mark as Read → Small blue button with an eye icon.
+o	Resolve → Small green button with check icon.
+Action Behavior:
+1.	Clicking Mark as Read:
+o	Removes bold font style from the alert row.
+o	Keeps the alert in the list but with lighter text.
+o	Does not reduce badge count.
+2.	Clicking Resolve:
+o	Plays a slide-out animation (row fades and slides left).
+o	Removes the row from the table.
+o	Decrease the Alerts badge count in the sidebar by 1.
+
+3. Recommendations (Recos) Section (Interactive)
+UI Layout:
+•	Table columns: Recommendation | Impact | Confidence % | Actions.
+•	Actions column contains:
+o	Apply → Green button with a tick icon.
+o	Dismiss → Grey button with an “X” icon.
+Action Behavior:
+1.	Clicking Apply:
+o	Marks the recommendation as “Applied” (green text label in status column).
+o	Moves the row to a “History” list below the active recommendations.
+o	Decrease the Recos badge count in the sidebar by 1.
+2.	Clicking Dismiss:
+o	Removes the row from the table with a fade-out animation.
+o	Decrease the Recos badge count in the sidebar by 1.
+
+4. Predictions Section (Interactive)
+UI Layout:
+•	Table columns: Metric | Predicted Value | Confidence % | Date | Actions.
+•	Actions column contains:
+o	View Details → Blue button with an “info” icon.
+Action Behavior:
+1.	Clicking View Details:
+o	Opens a modal overlay containing:
+	Line chart (last 30 days) showing historical trend for the selected metric.
+	Predicted value displayed in large font.
+	Confidence % with a color indicator (green = high, yellow = medium, red = low).
+	Short explanation paragraph (“Based on recent occupancy data, utilization is expected to…”)
+	Export CSV button (downloads metric’s historical + predicted data).
+o	Modal closes when clicking X or outside the modal.
